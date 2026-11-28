@@ -3,33 +3,44 @@ from kafka import KafkaProducer
 import time
 import sys
 
-producer = KafkaProducer(
-    bootstrap_servers="localhost:9092",
-    acks="all"
-)
-print("Available partitions:", producer.partitions_for("transactions-csv"))
+TOPIC = "transactions-csv"
 
-topic = "transactions-csv"
+producer = KafkaProducer(
+    bootstrap_servers="127.0.0.1:9093",
+    api_version=(3, 6, 0),
+    acks="all",
+    max_block_ms=10000
+)
+
 csv_file = sys.argv[1]
+partitions = sorted(producer.partitions_for(TOPIC))
+
+print("Available partitions:", partitions)
 
 try:
     with open(csv_file, encoding="utf-8-sig") as file:
-        header = next(file)
+        next(file)  # Skip CSV header
 
-        for line in file:
-            message = line.rstrip("\r\n")
+        for i, line in enumerate(file):
+            row = line.rstrip("\r\n")
 
-            result = producer.send(
-                topic,
-                value=message.encode("utf-8")
+            metadata = producer.send(
+                TOPIC,
+                value=row.encode("utf-8"),
+                partition=partitions[i % len(partitions)]
             ).get(timeout=10)
 
             print(
-                f"Sent: {message} | "
-                f"Partition: {result.partition} | "
-                f"Offset: {result.offset}"
+                f"Row: {i} | "
+                f"Partition: {metadata.partition} | "
+                f"Offset: {metadata.offset} | "
+                f"Value: {row}"
             )
 
             time.sleep(0.5)
+
+except KeyboardInterrupt:
+    print("Producer stopped.")
+
 finally:
     producer.close()
