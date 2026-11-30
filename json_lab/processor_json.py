@@ -38,9 +38,7 @@ def commit_message(message):
     )
 
     consumer.commit({
-        partition: OffsetAndMetadata(
-            message.offset + 1, ""
-        )
+        partition: OffsetAndMetadata(message.offset + 1, "", -1)
     })
 
 
