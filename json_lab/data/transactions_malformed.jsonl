@@ -1,0 +1,15 @@
+{"transaction_id": 1, "user_id": 101, "amount": 19.99, "timestamp": "2024-01-01 10:00:05"}
+{"transaction_id": 2, "user_id": 102, "amount": 250.5, "timestamp": "2024-01-01 10:00:20"}
+{"transaction_id": 3, "user_id": 101, "amount": null, "timestamp": "2024-01-01 10:01:10"}
+{"transaction_id": 4, "user_id": "abc", "amount": 89.9, "timestamp": "2024-01-01 10:02:00"}
+{"transaction_id": 5, "user_id": 104, "amount": 42.75, "timestamp": "2024-01-01 10:02:45"}
+{"transaction_id": 6, "user_id": 102, "amount": 15.2, "timestamp": "not-a-date"}
+{"transaction_id": 7, "user_id": 105, "amount": 310.0, "timestamp": "2024-01-01 10:04:10"}
+{"transaction_id": 8, "user_id": 101, "amount": 12.99, "timestamp": "2024-01-01 10:05:00"}
+{"transaction_id": 9, "user_id": 106, "amount": "seven", "timestamp": "2024-01-01 10:05:40"}
+{"transaction_id": 10, "user_id": 104, "amount": 199.99, "timestamp": "2024-01-01 10:06:15"}
+{"transaction_id": 2, "user_id": 102, "amount": 250.5, "timestamp": "2024-01-01 10:00:20"}
+{"transaction_id": 11, "user_id": 107, "amount": 55.0, "timestamp": null}
+{"transaction_id": 12, "user_id": 108, "amount": 20.0, "timestamp": "2024/01/01 10:10:00"}
+{"raw_row": ["13", "109"], "conversion_error": "Expected 4 columns, received 2"}
+{"transaction_id":999,"amount":

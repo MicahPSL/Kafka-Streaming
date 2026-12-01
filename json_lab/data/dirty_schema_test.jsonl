@@ -1,0 +1,6 @@
+
+{"transaction_id":101,"user_id":103,"amount":350.0,"timestamp":"2024-01-01 10:00:20"}
+{"transaction_id":102,"user_id":104,"amount":400.0,"timestamp":"2024-01-01 10:00:40","currency":"EUR","schema_version":2}
+{"transaction_id":103,"user_id":105,"amount":450.0,"schema_version":3}
+{"transaction_id":104,"user_id":106,"amount":"abc","schema_version":3}
+{"transaction_id":105,"user_id":107,"amount":350.0}
